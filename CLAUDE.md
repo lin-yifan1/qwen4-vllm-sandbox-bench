@@ -1,0 +1,1 @@
+See [AGENTS.md](./AGENTS.md) and [DATA_CONTRACT.md](./DATA_CONTRACT.md) for the complete autonomous benchmark execution runbook, invariants, and output telemetry schemas. Follow `AGENTS.md` strictly from Milestone 1 through Milestone 4.

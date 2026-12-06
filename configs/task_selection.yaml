@@ -1,0 +1,50 @@
+# Task Selection Rules & Invariants (`configs/task_selection.yaml`)
+#
+# Purpose: Anchor a deterministic, non-trivial Terminal-Bench subset across ALL experiments
+# without hardcoding fragile registry assumptions before inspecting the remote Harbor version.
+
+dataset_candidates:
+  preferred: "terminal-bench@2.0"
+  fallbacks:
+    - "terminal-bench/terminal-bench@2.0"
+    - "harborframework/terminal-bench"
+
+target_task_count: 20
+smoke_task_count: 2
+
+# Priority task patterns: favor tasks that exercise real compiler toolchains, build systems,
+# git operations, package/dependency resolution, and heavy filesystem I/O inside containers.
+priority_keywords:
+  - "compile"
+  - "build"
+  - "make"
+  - "git"
+  - "cmake"
+  - "rust"
+  - "kernel"
+  - "linux"
+  - "python"
+  - "pytest"
+  - "sql"
+  - "nginx"
+  - "docker"
+  - "debug"
+
+# Known representative Terminal-Bench tasks to include first if present in the resolved dataset:
+preferred_seed_tasks:
+  - "compile-compcert"
+  - "make-doom-for-mips"
+  - "configure-git-webserver"
+  - "sanitize-git-repo"
+
+selection_invariants:
+  must_pass_oracle_warmup: true
+  exclude_network_external_dependency_if_flaky: true
+  freeze_file_path: "data/<run_id>/locked_tasks.txt"
+  rule: >
+    During Milestone 2 (Asset Pre-staging), resolve exact task IDs from the installed Harbor
+    dataset, verify that 100% of the selected 20 tasks pass `harbor run --agent oracle` using
+    locally cached Docker images, sort them lexicographically, and write them (one task name
+    per line) into `data/<run_id>/locked_tasks.txt`. Once written, EVERY experiment in
+    `configs/exp_matrix.yaml` MUST use this exact `locked_tasks.txt` (or its deterministic
+    prefix for smaller K-branch sweeps). NEVER change the task list mid-matrix.

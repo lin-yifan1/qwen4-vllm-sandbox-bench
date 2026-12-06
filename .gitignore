@@ -1,0 +1,34 @@
+# Model weights, caches, and datasets (NEVER commit)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+hf_cache/
+model_cache/
+datasets/
+.cache/
+
+# Container & archive artifacts
+*.tar
+*.tar.gz
+*.tgz
+*.zst
+*.iso
+*.qcow2
+
+# Raw unsharded logs & Python environments
+raw_logs/
+tmp/
+.venv/
+venv/
+__pycache__/
+*.pyc
+core
+core.*
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.swp
