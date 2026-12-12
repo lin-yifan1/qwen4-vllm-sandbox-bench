@@ -1,0 +1,94 @@
+[
+  {
+    "pid": 2250666,
+    "session_id": "vllm_gpu0",
+    "comm": "vllm",
+    "ppid": 2246790,
+    "pgrp": 2250666,
+    "state": "S",
+    "starttime_ticks": 142270456,
+    "utime_ticks": 999,
+    "stime_ticks": 166,
+    "rss_bytes": 1624621056,
+    "cpu_allowed_list": "0-51,104-155",
+    "mem_allowed_list": "0-1",
+    "io": {
+      "rchar": 226257616,
+      "wchar": 264794,
+      "syscr": 24955,
+      "syscw": 147,
+      "read_bytes": 0,
+      "write_bytes": 16384,
+      "cancelled_write_bytes": 4096
+    },
+    "numa_pages": {
+      "N0": 286750,
+      "N1": 113389
+    },
+    "numa_policies": [
+      "bind:0",
+      "local"
+    ]
+  },
+  {
+    "pid": 2250692,
+    "session_id": "vllm_gpu0",
+    "comm": "VLLM::EngineCor",
+    "ppid": 2250666,
+    "pgrp": 2250666,
+    "state": "S",
+    "starttime_ticks": 142271469,
+    "utime_ticks": 8140,
+    "stime_ticks": 2216,
+    "rss_bytes": 41209180160,
+    "cpu_allowed_list": "0-51,104-155",
+    "mem_allowed_list": "0-1",
+    "io": {
+      "rchar": 845302872,
+      "wchar": 480512,
+      "syscr": 134870,
+      "syscw": 597,
+      "read_bytes": 0,
+      "write_bytes": 65536,
+      "cancelled_write_bytes": 4096
+    },
+    "numa_pages": {
+      "N0": 9901738,
+      "N1": 164064
+    },
+    "numa_policies": [
+      "bind:0",
+      "local"
+    ]
+  },
+  {
+    "pid": 2250691,
+    "session_id": "vllm_gpu0",
+    "comm": "python",
+    "ppid": 2250666,
+    "pgrp": 2250666,
+    "state": "S",
+    "starttime_ticks": 142271469,
+    "utime_ticks": 2,
+    "stime_ticks": 0,
+    "rss_bytes": 13631488,
+    "cpu_allowed_list": "0-51,104-155",
+    "mem_allowed_list": "0-1",
+    "io": {
+      "rchar": 956197,
+      "wchar": 0,
+      "syscr": 124,
+      "syscw": 0,
+      "read_bytes": 0,
+      "write_bytes": 0,
+      "cancelled_write_bytes": 0
+    },
+    "numa_pages": {
+      "N0": 1882,
+      "N1": 1743
+    },
+    "numa_policies": [
+      "bind:0"
+    ]
+  }
+]

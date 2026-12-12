@@ -1,0 +1,180 @@
+{
+  "exp_id": "native02b_numa_split",
+  "dp": 1,
+  "concurrency": 32,
+  "episodes": 40,
+  "numa": "split_vllm_node0_sandboxes_node1",
+  "task_numa_node": 1,
+  "status": "passed",
+  "start_at_utc": "2026-12-07T11:34:32.051801+00:00",
+  "engines": [
+    {
+      "gpu": 0,
+      "numa_node": 0,
+      "argv": [
+        "numactl",
+        "--cpunodebind=0",
+        "--membind=0",
+        "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/vllm/bin/vllm",
+        "serve",
+        "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8",
+        "--served-model-name",
+        "Qwen/Qwen4-35B-A3B-FP8",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "18000",
+        "--tensor-parallel-size",
+        "1",
+        "--trust-remote-code",
+        "--enable-prefix-caching",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "qwen4",
+        "--reasoning-parser",
+        "qwen4",
+        "--attention-config.indexer_kv_dtype",
+        "fp8",
+        "--disable-flashinfer-autotune",
+        "--speculative-config",
+        "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"index_share_for_mtp_iteration\":true}",
+        "--kv-cache-dtype",
+        "nvfp4",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--max-model-len",
+        "131072",
+        "--no-numa-bind"
+      ],
+      "env_overrides": {
+        "CUDA_VISIBLE_DEVICES": "0",
+        "CUDA_HOME": "/usr/local/cuda",
+        "HF_HOME": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/cache/huggingface",
+        "HF_HUB_OFFLINE": "1",
+        "VLLM_CACHE_ROOT": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/cache/vllm",
+        "TRITON_CACHE_DIR": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/cache/triton",
+        "FLASHINFER_WORKSPACE_BASE": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/cache/flashinfer",
+        "XDG_CACHE_HOME": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/cache",
+        "OMP_NUM_THREADS": "1",
+        "MAX_JOBS": "8",
+        "VLLM_USE_RUST_FRONTEND": "0"
+      },
+      "pid": 2252545,
+      "log": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/scratch/native_matrix/native02b_numa_split_gpu0.log",
+      "launched_at_utc": "2026-12-07T11:34:32.151960+00:00"
+    }
+  ],
+  "scope": "Native synthetic compile/test resource experiments; not original Harbor/Terminal-Bench",
+  "invariants": {
+    "model": {
+      "hf_repo": "Qwen/Qwen4-35B-A3B-FP8",
+      "served_model_name": "Qwen/Qwen4-35B-A3B-FP8"
+    },
+    "engine": {
+      "type": "vllm",
+      "preferred_docker_image": "vllm/vllm-openai:qwen4",
+      "tensor_parallel_size": 1,
+      "required_vllm_args": [
+        "--trust-remote-code",
+        "--enable-prefix-caching",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser",
+        "qwen4",
+        "--reasoning-parser",
+        "qwen4",
+        "--attention-config.indexer_kv_dtype",
+        "fp8",
+        "--disable-flashinfer-autotune"
+      ],
+      "speculative_config_json": "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"index_share_for_mtp_iteration\":true}",
+      "kv_cache_dtype_preferred": "nvfp4",
+      "kv_cache_dtype_fallback": "fp8",
+      "gpu_memory_utilization": 0.88,
+      "max_model_len": 131072
+    },
+    "agent_sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "max_tokens_per_turn": 8192,
+      "per_task_wall_timeout_sec": 900
+    },
+    "telemetry": {
+      "sys_metrics_interval_ms": 100,
+      "vllm_prom_interval_ms": 500,
+      "max_gzip_shard_mib": 45,
+      "routing_policy_multi_dp": "session_sticky_least_active"
+    }
+  },
+  "kv_cache_dtype": "nvfp4",
+  "fresh_engines": true,
+  "container_count": 0,
+  "host_cgroup_before": {
+    "memory.current": "1509297627136\n",
+    "memory.max": "1756641624064\n",
+    "memory.stat": "anon 385925120\nfile 1502366298112\nkernel 6543138816\nkernel_stack 7077888\npagetables 8564736\nsec_pagetables 0\npercpu 100800\nsock 0\nvmalloc 0\nshmem 973910589440\nzswap 0\nzswapped 0\nfile_mapped 243625984\nfile_dirty 7286784\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 974296477696\ninactive_file 509435125760\nactive_file 19020558336\nunevictable 0\nslab_reclaimable 6513186168\nslab_unreclaimable 13817512\nslab 6527003680\nworkingset_refault_anon 0\nworkingset_refault_file 19080\nworkingset_activate_anon 0\nworkingset_activate_file 19080\nworkingset_restore_anon 0\nworkingset_restore_file 15595\nworkingset_nodereclaim 0\npgscan 131826031\npgsteal 131820670\npgscan_kswapd 52062595\npgscan_direct 79762860\npgscan_khugepaged 576\npgsteal_kswapd 52062589\npgsteal_direct 79757505\npgsteal_khugepaged 576\npgfault 48535207473\npgmajfault 34220\npgrefill 3635975\npgactivate 594\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 6110034\nthp_collapse_alloc 6663\nthp_swpout 0\nthp_swpout_fallback 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 2261\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "pids.current": "432\n",
+    "pids.max": "max\n",
+    "cpu.max": "18000000 100000\n"
+  },
+  "workload_manifest": "../locked_tasks.json",
+  "engines_ready_at_utc": "2026-12-07T11:36:26.299739+00:00",
+  "recorder_argv": [
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/harbor/bin/python",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/collectors/recorder.py",
+    "--exp-id",
+    "native02b_numa_split",
+    "--out-dir",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/data/n116-104-236_8xH100_20261207_021421/native_matrix/native02b_numa_split",
+    "--backends",
+    "http://127.0.0.1:18000",
+    "--disable-container-telemetry",
+    "--save-replay-corpus"
+  ],
+  "recorder_pid": 2252906,
+  "workload_started_at_utc": "2026-12-07T11:36:28.602915+00:00",
+  "client_argv": [
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/harbor/bin/python",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/collectors/native_workload.py",
+    "--exp-id",
+    "native02b_numa_split",
+    "--tasks-json",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/data/n116-104-236_8xH100_20261207_021421/native_matrix/locked_tasks.json",
+    "--out-dir",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/data/n116-104-236_8xH100_20261207_021421/native_matrix/native02b_numa_split",
+    "--scratch-dir",
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/scratch/native_matrix",
+    "--episodes",
+    "40",
+    "--concurrency",
+    "32",
+    "--attempts",
+    "1",
+    "--task-numa-node",
+    "1"
+  ],
+  "client_exit_code": 0,
+  "workload_ended_at_utc": "2026-12-07T11:36:43.775617+00:00",
+  "validation": {
+    "gzip_integrity": "passed",
+    "shards": 8,
+    "successful_requests": 120,
+    "episodes": 40,
+    "backend_ids_used": [
+      0
+    ],
+    "container_count": 0,
+    "native_commands_passed": 80,
+    "workload_overlapped_inference": true
+  },
+  "end_at_utc": "2026-12-07T11:36:49.524015+00:00",
+  "host_cgroup_after": {
+    "memory.current": "1509306671104\n",
+    "memory.max": "1756641624064\n",
+    "memory.stat": "anon 385056768\nfile 1502375665664\nkernel 6545580032\nkernel_stack 7176192\npagetables 8568832\nsec_pagetables 0\npercpu 87360\nsock 0\nvmalloc 0\nshmem 973910589440\nzswap 0\nzswapped 0\nfile_mapped 243625984\nfile_dirty 7393280\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 0\nshmem_thp 0\ninactive_anon 0\nactive_anon 974295625728\ninactive_file 509444489216\nactive_file 19020558336\nunevictable 0\nslab_reclaimable 6515512024\nslab_unreclaimable 13885408\nslab 6529397432\nworkingset_refault_anon 0\nworkingset_refault_file 19081\nworkingset_activate_anon 0\nworkingset_activate_file 19081\nworkingset_restore_anon 0\nworkingset_restore_file 15595\nworkingset_nodereclaim 0\npgscan 131826031\npgsteal 131820670\npgscan_kswapd 52062595\npgscan_direct 79762860\npgscan_khugepaged 576\npgsteal_kswapd 52062589\npgsteal_direct 79757505\npgsteal_khugepaged 576\npgfault 48555476182\npgmajfault 34220\npgrefill 3635975\npgactivate 594\npgdeactivate 0\npglazyfree 0\npglazyfreed 0\nzswpin 0\nzswpout 0\nzswpwb 0\nthp_fault_alloc 6110158\nthp_collapse_alloc 6663\nthp_swpout 0\nthp_swpout_fallback 0\n",
+    "memory.events": "low 0\nhigh 0\nmax 2261\noom 0\noom_kill 0\noom_group_kill 0\n",
+    "pids.current": "438\n",
+    "pids.max": "max\n",
+    "cpu.max": "18000000 100000\n"
+  }
+}

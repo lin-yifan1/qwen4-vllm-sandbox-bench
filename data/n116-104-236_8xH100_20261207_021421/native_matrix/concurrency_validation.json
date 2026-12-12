@@ -1,0 +1,42 @@
+{
+  "native03b_rollout_k4": {
+    "configured_concurrency": 32,
+    "observed_peak_active_http_requests": 32
+  },
+  "native02b_numa_split": {
+    "configured_concurrency": 32,
+    "observed_peak_active_http_requests": 32
+  },
+  "native01a_live_c16": {
+    "configured_concurrency": 16,
+    "observed_peak_active_http_requests": 16
+  },
+  "native02a_numa_colocated": {
+    "configured_concurrency": 32,
+    "observed_peak_active_http_requests": 32
+  },
+  "native01c_replay_c16": {
+    "configured_concurrency": 16,
+    "observed_peak_active_http_requests": 16
+  },
+  "native01b_live_c32": {
+    "configured_concurrency": 32,
+    "observed_peak_active_http_requests": 32
+  },
+  "native04a_dp2_c32": {
+    "configured_concurrency": 32,
+    "observed_peak_active_http_requests": 32
+  },
+  "native03c_rollout_k8": {
+    "configured_concurrency": 32,
+    "observed_peak_active_http_requests": 32
+  },
+  "native04b_dp4_c64": {
+    "configured_concurrency": 64,
+    "observed_peak_active_http_requests": 64
+  },
+  "native01d_replay_c32": {
+    "configured_concurrency": 32,
+    "observed_peak_active_http_requests": 32
+  }
+}

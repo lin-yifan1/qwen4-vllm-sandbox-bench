@@ -1,0 +1,13 @@
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00001-of-00033.safetensors.lock (elapsed: 10.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00002-of-00033.safetensors.lock (elapsed: 10.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00004-of-00033.safetensors.lock (elapsed: 10.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00003-of-00033.safetensors.lock (elapsed: 10.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00001-of-00033.safetensors.lock (elapsed: 20.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00002-of-00033.safetensors.lock (elapsed: 20.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00004-of-00033.safetensors.lock (elapsed: 20.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00003-of-00033.safetensors.lock (elapsed: 20.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00001-of-00033.safetensors.lock (elapsed: 30.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00002-of-00033.safetensors.lock (elapsed: 30.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00004-of-00033.safetensors.lock (elapsed: 30.0 seconds)
+Still waiting to acquire lock on /opt/tiger/data/log/qwen4-vllm-sandbox-bench/models/Qwen4-35B-A3B-FP8/.cache/huggingface/download/model-00003-of-00033.safetensors.lock (elapsed: 30.0 seconds)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.

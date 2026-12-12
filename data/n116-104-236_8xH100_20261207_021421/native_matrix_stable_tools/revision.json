@@ -1,0 +1,7 @@
+{
+  "change": "Stable build/test tool enum on both tool rounds; executor still checks exact expected phase. Sampling/model/tasks unchanged.",
+  "reason": "One K1 and two DP8 model responses incorrectly claimed test was unavailable with per-turn enum changes.",
+  "scope": "Repeat entire groups 3 and 4, so all K and DP comparisons within each group use the same fixed tool schema. Groups 1 and 2 remain original native revision.",
+  "first_attempt": "../native_matrix",
+  "preserve_failed_runs": true
+}

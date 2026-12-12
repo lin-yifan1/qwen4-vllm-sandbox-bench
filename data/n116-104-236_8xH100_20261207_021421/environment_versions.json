@@ -1,0 +1,20 @@
+{
+  "recorded_at_utc": "2026-12-07T09:36:23.645273+00:00",
+  "python": "Python 3.12.13",
+  "harbor_environment": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/harbor",
+  "packages": {
+    "harbor": "0.28.0",
+    "aiohttp": "3.14.5",
+    "nvidia-ml-py": "13.615.71",
+    "pyyaml": "6.0.4",
+    "huggingface-hub": "2.6.0",
+    "hf-xet": "1.8.0",
+    "hf-transfer": "0.1.9"
+  },
+  "vllm_environment": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/vllm",
+  "vllm_installation_completed": false,
+  "vllm_attempted_wheel": "vllm-0.35.0rc1.dev391+g643dfc8a6-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "vllm_source_commit": "643dfc8a61e2060e9ea1d5d1fb9a7cd5af959fbd",
+  "qwen4_image_build_commit_inspected_only": "f247de72ba79b767ef778ec3b8ae042f77f56c13",
+  "user_preference": "native vllm, no service image built or pulled"
+}

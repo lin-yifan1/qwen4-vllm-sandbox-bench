@@ -1,0 +1,40 @@
+{
+  "exp_id": "native_replay_c16",
+  "scope": "Replayer validation against native c16 tool corpus; not original exp01c",
+  "status": "passed",
+  "start_at_utc": "2026-12-07T10:08:53.624376+00:00",
+  "dp_instances": 1,
+  "concurrency": 16,
+  "expected_requests": 32,
+  "kv_cache_dtype": "nvfp4",
+  "sandbox_count": 0,
+  "engine_reset": false,
+  "engine_manifest": "../native_smoke/exp_manifest.json",
+  "recorder_argv": [
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/harbor/bin/python",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/collectors/recorder.py",
+    "--exp-id",
+    "native_replay_c16",
+    "--out-dir",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/data/n116-104-236_8xH100_20261207_021421/native_replay_c16",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18800",
+    "--backends",
+    "http://127.0.0.1:18000"
+  ],
+  "recorder_pid": 2237765,
+  "replayer_argv": [
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/harbor/bin/python",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/collectors/replayer.py",
+    "--corpus-dir",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/data/n116-104-236_8xH100_20261207_021421/native_load_c16",
+    "--proxy-url",
+    "http://127.0.0.1:18800",
+    "--concurrency",
+    "16"
+  ],
+  "end_at_utc": "2026-12-07T10:09:28.912255+00:00",
+  "replayer_exit_code": 0
+}

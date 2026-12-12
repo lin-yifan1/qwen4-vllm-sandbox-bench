@@ -1,0 +1,17 @@
+{
+  "scope": "Audit of first K=1 attempt; preserve observed model failure, do not count as full pass",
+  "episodes_expected": 32,
+  "episodes_passed": 31,
+  "episodes_failed": [
+    "native03a_rollout_k1_019"
+  ],
+  "requests_recorded": 95,
+  "http_200_requests": 95,
+  "all_requests_have_stream_timing": true,
+  "backend_ids_used": [
+    0,
+    1
+  ],
+  "cause": "On episode 019 turn 1, the request schema enumerated test, but the model claimed only build was available and returned prose instead of a tool call.",
+  "gzip_integrity": "passed"
+}

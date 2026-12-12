@@ -1,0 +1,21 @@
+{
+  "validated_at_utc": "2026-12-07T10:06:55.882822+00:00",
+  "scope": "Native smoke only; not Harbor Gate 3",
+  "status": "passed",
+  "requests": 4,
+  "successful_tool_roundtrips": 2,
+  "http_200_ttft_chunks": "all passed",
+  "gpu_records_per_sample": 8,
+  "gpu_pcie_present": true,
+  "prometheus_samples": 75,
+  "mtp_metrics_present": true,
+  "gzip_integrity": "passed",
+  "sandbox_count": 0,
+  "stream_record_counts": {
+    "replay_corpus_part000.jsonl.gz": 4,
+    "sandbox_events_part000.jsonl.gz": 0,
+    "sys_metrics_part000.jsonl.gz": 369,
+    "vllm_prom_part000.jsonl.gz": 75,
+    "requests_part000.jsonl.gz": 4
+  }
+}

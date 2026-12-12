@@ -1,0 +1,18 @@
+{
+  "scope": "native tool-call concurrency validation",
+  "status": "passed",
+  "concurrency": 32,
+  "successful_native_sessions": 32,
+  "successful_llm_requests": 64,
+  "all_http200_ttft_chunks": true,
+  "gzip_integrity": "passed",
+  "sandbox_count": 0,
+  "stream_record_counts": {
+    "replay_corpus_part000.jsonl.gz": 64,
+    "sandbox_events_part000.jsonl.gz": 0,
+    "sys_metrics_part000.jsonl.gz": 356,
+    "vllm_prom_part000.jsonl.gz": 72,
+    "requests_part000.jsonl.gz": 64
+  },
+  "peak_simultaneous_requests": 32
+}

@@ -1,0 +1,4 @@
+{
+  "source": "../../native_matrix/oracle",
+  "reason": "C++ workload and reference commands unchanged; reuse all 20 passed reference executions."
+}

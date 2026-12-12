@@ -1,0 +1,192 @@
+{
+  "scope": "Native synthetic compile/test resource experiments; not original Harbor/Terminal-Bench",
+  "push_policy": "disabled_by_user",
+  "experiments": {
+    "native01a_live_c16": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:22:50.329690+00:00",
+      "end_at_utc": "2026-12-07T11:25:09.972113+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 60,
+        "episodes": 20,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 40,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native01b_live_c32": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:25:10.010226+00:00",
+      "end_at_utc": "2026-12-07T11:27:31.020540+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native01c_replay_c16": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:27:31.064124+00:00",
+      "end_at_utc": "2026-12-07T11:29:48.400089+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 5,
+        "successful_requests": 60,
+        "episodes": 20,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0
+      }
+    },
+    "native01d_replay_c32": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:29:48.433621+00:00",
+      "end_at_utc": "2026-12-07T11:32:12.255432+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 5,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0
+      }
+    },
+    "native02a_numa_colocated": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:32:12.292858+00:00",
+      "end_at_utc": "2026-12-07T11:34:32.005589+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native02b_numa_split": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:34:32.051801+00:00",
+      "end_at_utc": "2026-12-07T11:36:49.524015+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native03a_rollout_k1": {
+      "status": "failed",
+      "start_at_utc": "2026-12-07T11:36:49.569899+00:00",
+      "end_at_utc": "2026-12-07T11:39:09.335602+00:00",
+      "error": "RuntimeError: Native client exited 1; see client.log"
+    },
+    "native03b_rollout_k4": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:39:09.381498+00:00",
+      "end_at_utc": "2026-12-07T11:41:28.703062+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native03c_rollout_k8": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:41:28.747874+00:00",
+      "end_at_utc": "2026-12-07T11:43:49.461713+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native04a_dp2_c32": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:43:49.508880+00:00",
+      "end_at_utc": "2026-12-07T11:46:14.035982+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native04b_dp4_c64": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T11:46:14.087759+00:00",
+      "end_at_utc": "2026-12-07T11:50:53.118066+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 240,
+        "episodes": 80,
+        "backend_ids_used": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "container_count": 0,
+        "native_commands_passed": 160,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native04c_dp8_c128": {
+      "status": "failed",
+      "start_at_utc": "2026-12-07T11:50:53.196111+00:00",
+      "end_at_utc": "2026-12-07T11:59:55.929883+00:00",
+      "error": "RuntimeError: Native client exited 1; see client.log"
+    }
+  },
+  "updated_at_utc": "2026-12-07T12:26:01.433525+00:00",
+  "status": "complete: 10 passed, 2 retained partial failures; groups 3/4 repeated separately"
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "task_id": "native_cpp_01",
+    "seed": 1001,
+    "modules": 9,
+    "memory_mib": 256,
+    "memory_passes": 16,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_02",
+    "seed": 1002,
+    "modules": 10,
+    "memory_mib": 256,
+    "memory_passes": 20,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_03",
+    "seed": 1003,
+    "modules": 11,
+    "memory_mib": 256,
+    "memory_passes": 24,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_04",
+    "seed": 1004,
+    "modules": 8,
+    "memory_mib": 256,
+    "memory_passes": 12,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_05",
+    "seed": 1005,
+    "modules": 9,
+    "memory_mib": 256,
+    "memory_passes": 16,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_06",
+    "seed": 1006,
+    "modules": 10,
+    "memory_mib": 256,
+    "memory_passes": 20,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_07",
+    "seed": 1007,
+    "modules": 11,
+    "memory_mib": 256,
+    "memory_passes": 24,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_08",
+    "seed": 1008,
+    "modules": 8,
+    "memory_mib": 256,
+    "memory_passes": 12,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_09",
+    "seed": 1009,
+    "modules": 9,
+    "memory_mib": 256,
+    "memory_passes": 16,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_10",
+    "seed": 1010,
+    "modules": 10,
+    "memory_mib": 256,
+    "memory_passes": 20,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_11",
+    "seed": 1011,
+    "modules": 11,
+    "memory_mib": 256,
+    "memory_passes": 24,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_12",
+    "seed": 1012,
+    "modules": 8,
+    "memory_mib": 256,
+    "memory_passes": 12,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_13",
+    "seed": 1013,
+    "modules": 9,
+    "memory_mib": 256,
+    "memory_passes": 16,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_14",
+    "seed": 1014,
+    "modules": 10,
+    "memory_mib": 256,
+    "memory_passes": 20,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_15",
+    "seed": 1015,
+    "modules": 11,
+    "memory_mib": 256,
+    "memory_passes": 24,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_16",
+    "seed": 1016,
+    "modules": 8,
+    "memory_mib": 256,
+    "memory_passes": 12,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_17",
+    "seed": 1017,
+    "modules": 9,
+    "memory_mib": 256,
+    "memory_passes": 16,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_18",
+    "seed": 1018,
+    "modules": 10,
+    "memory_mib": 256,
+    "memory_passes": 20,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_19",
+    "seed": 1019,
+    "modules": 11,
+    "memory_mib": 256,
+    "memory_passes": 24,
+    "io_mib": 32
+  },
+  {
+    "task_id": "native_cpp_20",
+    "seed": 1020,
+    "modules": 8,
+    "memory_mib": 256,
+    "memory_passes": 12,
+    "io_mib": 32
+  }
+]

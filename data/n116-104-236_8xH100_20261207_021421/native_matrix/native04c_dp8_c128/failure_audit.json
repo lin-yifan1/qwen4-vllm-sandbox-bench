@@ -1,0 +1,23 @@
+{
+  "episodes_passed": 138,
+  "episodes_failed": [
+    "native04c_dp8_c128_028",
+    "native04c_dp8_c128_068"
+  ],
+  "cause": "Two model tool-schema misunderstandings; see recorded request bodies and responses.",
+  "retry_policy": "Repeat group 4 with stable tool definition.",
+  "requests_recorded": 418,
+  "http_200_requests": 418,
+  "observed_peak_active_http_requests": 128,
+  "backend_ids_used": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "gzip_integrity": "passed"
+}

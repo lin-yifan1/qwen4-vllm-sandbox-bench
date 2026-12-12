@@ -10,6 +10,8 @@ Self-contained benchmark harness designed for autonomous remote execution on mul
 - [`configs/task_selection.yaml`](./configs/task_selection.yaml): Deterministic 20-task `Terminal-Bench` selection & `oracle` pre-warming rules.
 - [`collectors/recorder.py`](./collectors/recorder.py): Transparent OpenAI streaming proxy (with session-sticky DP routing & SSE chunk-timestamp extraction) + aligned `100ms`/`500ms` host/GPU/Prometheus/Docker event recorder.
 - [`collectors/replayer.py`](./collectors/replayer.py): Container-free multi-turn trajectory replayer for `exp01c`/`exp01d` baseline isolation.
+- [`NATIVE_EXPERIMENTS.md`](./NATIVE_EXPERIMENTS.md)：本机进程实验的中文说明；任务使用 C++ 编译／测试负载，独立记录进程资源，不产生 Terminal-Bench 成绩或容器／OverlayFS 测量。配置见 [`configs/native_exp_matrix.yaml`](./configs/native_exp_matrix.yaml)，本次执行细节、结果与局限见 [`中文实验记录`](./data/n116-104-236_8xH100_20261207_021421/NATIVE_RESULTS.md)。
+- [`RESULTS_REVIEW.md`](./RESULTS_REVIEW.md)：本机实验结果概览，包含实验配置、关键数量、失败与复测、主要局限和原始数据入口。
 
 ## Quick Start
 

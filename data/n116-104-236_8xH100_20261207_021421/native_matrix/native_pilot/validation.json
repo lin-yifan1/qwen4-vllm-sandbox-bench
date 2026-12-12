@@ -1,0 +1,12 @@
+{
+  "gzip_integrity": "passed",
+  "shards": 8,
+  "successful_requests": 6,
+  "episodes": 2,
+  "backend_ids_used": [
+    0
+  ],
+  "container_count": 0,
+  "native_commands_passed": 4,
+  "workload_overlapped_inference": true
+}

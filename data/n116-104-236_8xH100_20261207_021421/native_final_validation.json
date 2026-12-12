@@ -1,0 +1,371 @@
+{
+  "validated_at_utc": "2026-12-07T12:25:09.185523+00:00",
+  "scope": "Groups 1/2 original native tool schema; groups 3/4 repeated with stable tool schema. Only within-group comparisons share a protocol revision. Not Terminal-Bench.",
+  "passed_combinations": 12,
+  "selected_episodes_including_replay": 556,
+  "selected_successful_requests": 1668,
+  "selected_native_commands": 992,
+  "all_preserved_gzip_shards_verified": 149,
+  "service_ports_closed": {
+    "18800": true,
+    "18000": true,
+    "18001": true,
+    "18002": true,
+    "18003": true,
+    "18004": true,
+    "18005": true,
+    "18006": true,
+    "18007": true
+  },
+  "gpu_memory_after_shutdown": "0, 5\n1, 5\n2, 5\n3, 5\n4, 5\n5, 5\n6, 5\n7, 5\n",
+  "selected_runs": [
+    {
+      "exp_id": "native01a_live_c16",
+      "relative_directory": "native_matrix/native01a_live_c16",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 60,
+        "episodes": 20,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 40,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 16,
+      "engine_binding_verified": {}
+    },
+    {
+      "exp_id": "native01b_live_c32",
+      "relative_directory": "native_matrix/native01b_live_c32",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {}
+    },
+    {
+      "exp_id": "native01c_replay_c16",
+      "relative_directory": "native_matrix/native01c_replay_c16",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 5,
+        "successful_requests": 60,
+        "episodes": 20,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0
+      },
+      "observed_peak_active_http_requests": 16,
+      "engine_binding_verified": {}
+    },
+    {
+      "exp_id": "native01d_replay_c32",
+      "relative_directory": "native_matrix/native01d_replay_c32",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 5,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {}
+    },
+    {
+      "exp_id": "native02a_numa_colocated",
+      "relative_directory": "native_matrix/native02a_numa_colocated",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {
+        "0": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        }
+      }
+    },
+    {
+      "exp_id": "native02b_numa_split",
+      "relative_directory": "native_matrix/native02b_numa_split",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {
+        "0": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        }
+      }
+    },
+    {
+      "exp_id": "native03a_rollout_k1",
+      "relative_directory": "native_matrix_stable_tools/native03a_rollout_k1",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {}
+    },
+    {
+      "exp_id": "native03b_rollout_k4",
+      "relative_directory": "native_matrix_stable_tools/native03b_rollout_k4",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {}
+    },
+    {
+      "exp_id": "native03c_rollout_k8",
+      "relative_directory": "native_matrix_stable_tools/native03c_rollout_k8",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {}
+    },
+    {
+      "exp_id": "native04a_dp2_c32",
+      "relative_directory": "native_matrix_stable_tools/native04a_dp2_c32",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 32,
+      "engine_binding_verified": {
+        "1": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        },
+        "0": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        }
+      }
+    },
+    {
+      "exp_id": "native04b_dp4_c64",
+      "relative_directory": "native_matrix_stable_tools/native04b_dp4_c64",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 240,
+        "episodes": 80,
+        "backend_ids_used": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "container_count": 0,
+        "native_commands_passed": 160,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 64,
+      "engine_binding_verified": {
+        "3": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        },
+        "2": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        },
+        "1": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        },
+        "0": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        }
+      }
+    },
+    {
+      "exp_id": "native04c_dp8_c128",
+      "relative_directory": "native_matrix_stable_tools/native04c_dp8_c128",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 420,
+        "episodes": 140,
+        "backend_ids_used": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "container_count": 0,
+        "native_commands_passed": 280,
+        "workload_overlapped_inference": true
+      },
+      "observed_peak_active_http_requests": 128,
+      "engine_binding_verified": {
+        "7": {
+          "cpu_allowed_list": "52-103,156-207",
+          "numa_policies": [
+            "bind:1",
+            "local"
+          ]
+        },
+        "6": {
+          "cpu_allowed_list": "52-103,156-207",
+          "numa_policies": [
+            "bind:1",
+            "local"
+          ]
+        },
+        "5": {
+          "cpu_allowed_list": "52-103,156-207",
+          "numa_policies": [
+            "bind:1",
+            "local"
+          ]
+        },
+        "4": {
+          "cpu_allowed_list": "52-103,156-207",
+          "numa_policies": [
+            "bind:1",
+            "local"
+          ]
+        },
+        "3": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        },
+        "2": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        },
+        "1": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        },
+        "0": {
+          "cpu_allowed_list": "0-51,104-155",
+          "numa_policies": [
+            "bind:0",
+            "local"
+          ]
+        }
+      }
+    }
+  ],
+  "retained_failures": [
+    "native_matrix/native03a_rollout_k1: 31/32 passed",
+    "native_matrix/native04c_dp8_c128: 138/140 passed"
+  ],
+  "remote_push_performed": false
+}

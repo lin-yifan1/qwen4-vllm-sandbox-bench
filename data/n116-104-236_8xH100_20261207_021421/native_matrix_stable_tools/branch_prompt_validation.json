@@ -1,0 +1,64 @@
+{
+  "native03a_rollout_k1": {
+    "tool_enums": [
+      [
+        "build",
+        "test"
+      ]
+    ],
+    "initial_prompt_multiplicities": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "native03b_rollout_k4": {
+    "tool_enums": [
+      [
+        "build",
+        "test"
+      ]
+    ],
+    "initial_prompt_multiplicities": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "native03c_rollout_k8": {
+    "tool_enums": [
+      [
+        "build",
+        "test"
+      ]
+    ],
+    "initial_prompt_multiplicities": [
+      8,
+      8,
+      8,
+      8
+    ]
+  }
+}

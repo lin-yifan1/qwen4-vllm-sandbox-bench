@@ -1,0 +1,590 @@
+{
+  "session_id": "native_c32_26",
+  "scope": "native smoke, not Terminal-Bench",
+  "command": "python3 -c 'print(6 * 7)'",
+  "first_response": {
+    "role": "assistant",
+    "content": null,
+    "reasoning": "The user is asking to execute a command.",
+    "tool_calls": [
+      {
+        "id": "chatcmpl-tool-80671363d5b1088c",
+        "type": "function",
+        "function": {
+          "name": "bash",
+          "arguments": "{\"command\": \"python3 -c 'print(6 * 7)'\"}"
+        }
+      }
+    ]
+  },
+  "first_stream_events": [
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "role": "assistant",
+            "content": ""
+          },
+          "logprobs": null,
+          "finish_reason": null
+        }
+      ],
+      "prompt_token_ids": null,
+      "prompt_text": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": "The"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " user is"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " asking to"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " execute a"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " command"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": "."
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "tool_calls": [
+              {
+                "id": "chatcmpl-tool-80671363d5b1088c",
+                "type": "function",
+                "index": 0,
+                "function": {
+                  "name": "bash"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "{\"command\": \"python"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "3 -c"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": " 'print(6"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": " * 7"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": ")'"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "\"}"
+                }
+              }
+            ]
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {},
+          "logprobs": null,
+          "finish_reason": "tool_calls",
+          "stop_reason": null,
+          "token_ids": null,
+          "weight_versions": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-90f973a1e4490811",
+      "object": "chat.completion.chunk",
+      "created": 1796638097,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [],
+      "usage": {
+        "prompt_tokens": 237,
+        "total_tokens": 284,
+        "completion_tokens": 47,
+        "completion_tokens_details": {
+          "reasoning_tokens": 9
+        }
+      },
+      "system_fingerprint": "vllm-0.35.0rc1.dev391+g643dfc8a6-077cbacb"
+    }
+  ],
+  "tool_result": {
+    "exit_code": 0,
+    "stdout": "42\n",
+    "stderr": ""
+  },
+  "final_response": {
+    "role": "assistant",
+    "content": "42",
+    "reasoning": "The user asked me to execute the command and reply with only the observed output. The output was \"42\"."
+  },
+  "final_stream_events": [
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "role": "assistant",
+            "content": ""
+          },
+          "logprobs": null,
+          "finish_reason": null
+        }
+      ],
+      "prompt_token_ids": null,
+      "prompt_text": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": "The"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " user asked"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " me to execute"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " the command and"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " reply with"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " only the observed"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " output. The"
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": " output was \""
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "reasoning": "42\"."
+          },
+          "logprobs": null,
+          "finish_reason": null,
+          "token_ids": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [
+        {
+          "index": 0,
+          "delta": {
+            "content": "42"
+          },
+          "logprobs": null,
+          "finish_reason": "stop",
+          "stop_reason": null,
+          "token_ids": null,
+          "weight_versions": null
+        }
+      ],
+      "kv_transfer_params": null
+    },
+    {
+      "id": "chatcmpl-ac1471c023cca929",
+      "object": "chat.completion.chunk",
+      "created": 1796638098,
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "choices": [],
+      "usage": {
+        "prompt_tokens": 132,
+        "total_tokens": 159,
+        "completion_tokens": 27,
+        "completion_tokens_details": {
+          "reasoning_tokens": 23
+        }
+      },
+      "system_fingerprint": "vllm-0.35.0rc1.dev391+g643dfc8a6-077cbacb"
+    }
+  ],
+  "status": "passed"
+}

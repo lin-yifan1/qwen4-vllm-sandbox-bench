@@ -1,0 +1,124 @@
+{
+  "scope": "Native synthetic compile/test resource experiments; not original Harbor/Terminal-Bench",
+  "push_policy": "disabled_by_user",
+  "experiments": {
+    "native03a_rollout_k1": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T12:01:29.378262+00:00",
+      "end_at_utc": "2026-12-07T12:03:48.430647+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native03b_rollout_k4": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T12:03:48.476186+00:00",
+      "end_at_utc": "2026-12-07T12:06:08.212902+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native03c_rollout_k8": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T12:06:08.258345+00:00",
+      "end_at_utc": "2026-12-07T12:08:27.546872+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 96,
+        "episodes": 32,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 64,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native04a_dp2_c32": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T12:08:27.591952+00:00",
+      "end_at_utc": "2026-12-07T12:10:49.146581+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 120,
+        "episodes": 40,
+        "backend_ids_used": [
+          0,
+          1
+        ],
+        "container_count": 0,
+        "native_commands_passed": 80,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native04b_dp4_c64": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T12:10:49.198393+00:00",
+      "end_at_utc": "2026-12-07T12:15:19.680030+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 240,
+        "episodes": 80,
+        "backend_ids_used": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "container_count": 0,
+        "native_commands_passed": 160,
+        "workload_overlapped_inference": true
+      }
+    },
+    "native04c_dp8_c128": {
+      "status": "passed",
+      "start_at_utc": "2026-12-07T12:15:19.756240+00:00",
+      "end_at_utc": "2026-12-07T12:24:11.193920+00:00",
+      "validation": {
+        "gzip_integrity": "passed",
+        "shards": 8,
+        "successful_requests": 420,
+        "episodes": 140,
+        "backend_ids_used": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "container_count": 0,
+        "native_commands_passed": 280,
+        "workload_overlapped_inference": true
+      }
+    }
+  },
+  "updated_at_utc": "2026-12-07T12:26:01.433525+00:00",
+  "status": "complete: all 6 repeated group 3/4 experiments passed"
+}

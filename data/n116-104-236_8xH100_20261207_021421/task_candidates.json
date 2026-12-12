@@ -1,0 +1,659 @@
+{
+  "dataset": "terminal-bench@2.0",
+  "resolved_task_count": 89,
+  "selection_rule": "preferred seeds, then descending count of priority keywords in task name/category/tags, then name",
+  "status": "candidates_only_not_oracle_verified_not_locked",
+  "candidates": [
+    {
+      "name": "compile-compcert",
+      "priority_keywords": [
+        "compile"
+      ],
+      "preferred_seed": true,
+      "metadata": {
+        "author_name": "Robert Zhang",
+        "author_email": "robertz@cs.utexas.edu",
+        "difficulty": "medium",
+        "category": "system-administration",
+        "tags": [
+          "compilation",
+          "compilers"
+        ],
+        "expert_time_estimate_min": 60.0,
+        "junior_time_estimate_min": 120.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/compile-compcert:20251031",
+        "cpus": 2,
+        "memory": "4G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "581a6b17e4aa16406379cfa7e005c7df4ddabbd80c9a65eeb95ea143754a0e7b"
+    },
+    {
+      "name": "configure-git-webserver",
+      "priority_keywords": [
+        "git"
+      ],
+      "preferred_seed": true,
+      "metadata": {
+        "author_name": "Nicholas Carlini",
+        "author_email": "nicholas@carlini.com",
+        "difficulty": "hard",
+        "category": "system-administration",
+        "tags": [
+          "system",
+          "version-control",
+          "web"
+        ],
+        "expert_time_estimate_min": 15.0,
+        "junior_time_estimate_min": 60.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/configure-git-webserver:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "ae983718634fb47c8280aa6aacd9b645e35f8e88a6d1deb8b8e676aec4ee87f3"
+    },
+    {
+      "name": "make-doom-for-mips",
+      "priority_keywords": [
+        "make"
+      ],
+      "preferred_seed": true,
+      "metadata": {
+        "author_name": "Nicholas Carlini",
+        "author_email": "nicholas@carlini.com",
+        "difficulty": "hard",
+        "category": "software-engineering",
+        "tags": [
+          "software-engineering"
+        ],
+        "expert_time_estimate_min": 480.0,
+        "junior_time_estimate_min": 1920.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/make-doom-for-mips:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "c9f3a979796e64c64f38606ac1168b2e31993e835c232c24840ad9b88bb24e16"
+    },
+    {
+      "name": "sanitize-git-repo",
+      "priority_keywords": [
+        "git"
+      ],
+      "preferred_seed": true,
+      "metadata": {
+        "author_name": "jeffreywpli",
+        "author_email": "unknown",
+        "difficulty": "medium",
+        "category": "security",
+        "tags": [
+          "security",
+          "system",
+          "version-control"
+        ],
+        "expert_time_estimate_min": 30.0,
+        "junior_time_estimate_min": 60.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/sanitize-git-repo:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "2c0d32f42e8b534136a958f47e99c8e5097bec6d1f2a3edadb48c45f217a6306"
+    },
+    {
+      "name": "build-cython-ext",
+      "priority_keywords": [
+        "build",
+        "debug"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Zizhao Chen",
+        "author_email": "czz@cs.cornell.edu",
+        "difficulty": "medium",
+        "category": "debugging",
+        "tags": [
+          "coding",
+          "dependency",
+          "compilation"
+        ],
+        "estimated_duration_sec": 540.0,
+        "expert_time_estimate_min": 60.0,
+        "junior_time_estimate_min": 180.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/build-cython-ext:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "eb6bfabb7b75243c3f4d127a10c4c349d44e7e5b7bffb428edebd467adc43843"
+    },
+    {
+      "name": "merge-diff-arc-agi-task",
+      "priority_keywords": [
+        "git",
+        "debug"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Zhi Wang",
+        "author_email": "zhw119@ucsd.edu",
+        "difficulty": "medium",
+        "category": "debugging",
+        "tags": [
+          "git",
+          "coding"
+        ],
+        "expert_time_estimate_min": 20.0,
+        "junior_time_estimate_min": 40.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/merge-diff-arc-agi-task:20251031",
+        "cpus": 1,
+        "memory": "4G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "32696fcfedf2df9a089b97a7fb4dcb6f757b7bb438e5bff5c8c0076ea622af3a"
+    },
+    {
+      "name": "sqlite-db-truncate",
+      "priority_keywords": [
+        "sql",
+        "debug"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Nicholas Carlini",
+        "author_email": "nicholas@carlini.com",
+        "difficulty": "medium",
+        "category": "debugging",
+        "tags": [
+          "file-operations"
+        ],
+        "expert_time_estimate_min": 60.0,
+        "junior_time_estimate_min": 240.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/sqlite-db-truncate:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "8b4c4d2abfe7dc8b7a3bac4567f60c08f7a9219b2cc65df0de7c5ee3d37721d6"
+    },
+    {
+      "name": "build-pmars",
+      "priority_keywords": [
+        "build"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Jeong Shin",
+        "author_email": "jeongshin@alumni.stanford.edu",
+        "difficulty": "medium",
+        "category": "software-engineering",
+        "tags": [
+          "build-tools",
+          "compilation",
+          "debian",
+          "gaming",
+          "pmars",
+          "corewars"
+        ],
+        "expert_time_estimate_min": 90.0,
+        "junior_time_estimate_min": 270.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/build-pmars:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "02de864f98eaba9d3b9fe2b65e36ec32a824a1cd85b9b5246caf70de222d48ac"
+    },
+    {
+      "name": "build-pov-ray",
+      "priority_keywords": [
+        "build"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Jeong Shin",
+        "author_email": "jeongshin@alumni.stanford.edu",
+        "difficulty": "medium",
+        "category": "software-engineering",
+        "tags": [
+          "build-tools",
+          "compilation",
+          "graphics",
+          "ray-tracing",
+          "legacy-software",
+          "research"
+        ],
+        "estimated_duration_sec": 3600.0,
+        "expert_time_estimate_min": 60.0,
+        "junior_time_estimate_min": 180.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/build-pov-ray:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "a753f99e0c7bcec14324bfb26919004c357d061caaaea1b480b9690a8b580760"
+    },
+    {
+      "name": "cancel-async-tasks",
+      "priority_keywords": [
+        "python"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Alex Shaw",
+        "author_email": "alexgshaw64@gmail.com",
+        "difficulty": "hard",
+        "category": "software-engineering",
+        "tags": [
+          "async",
+          "concurrency",
+          "python"
+        ],
+        "expert_time_estimate_min": 120.0,
+        "junior_time_estimate_min": 600.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/cancel-async-tasks:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "4eb6fe419024e101c630f3ee7702df67049851ae13ebed00ea4138b62dec47b2"
+    },
+    {
+      "name": "custom-memory-heap-crash",
+      "priority_keywords": [
+        "debug"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Boxuan Li",
+        "author_email": "liboxuanhk@gmail.com",
+        "difficulty": "medium",
+        "category": "debugging",
+        "tags": [
+          "cpp",
+          "memory-management",
+          "debugging"
+        ],
+        "expert_time_estimate_min": 30.0,
+        "junior_time_estimate_min": 1200.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/custom-memory-heap-crash:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "7642b99bb9af870eeefa26e21681a7308b5b4fb9eb249a4255019a6da40cb6c1"
+    },
+    {
+      "name": "fix-git",
+      "priority_keywords": [
+        "git"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "TheMikeMerrill",
+        "author_email": "mchlmerrill@gmail.com",
+        "difficulty": "easy",
+        "category": "software-engineering",
+        "tags": [
+          "coding",
+          "version-control"
+        ],
+        "expert_time_estimate_min": 5.0,
+        "junior_time_estimate_min": 20.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/fix-git:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "65ed15b71751a10df66cd1fba4658762156f34bacd9f7ba1688a13947d0999e6"
+    },
+    {
+      "name": "git-leak-recovery",
+      "priority_keywords": [
+        "git"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Yiwei Dai",
+        "author_email": "daiyiwei98@gmail.com",
+        "difficulty": "medium",
+        "category": "software-engineering",
+        "tags": [
+          "git",
+          "security"
+        ],
+        "estimated_duration_sec": 45.0,
+        "expert_time_estimate_min": 30.0,
+        "junior_time_estimate_min": 60.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/git-leak-recovery:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "6c3d6204e561ae9d9757bbc6b7f5a4ed3f94db4a0ce82037d9084644e1cf0c7f"
+    },
+    {
+      "name": "git-multibranch",
+      "priority_keywords": [
+        "git"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Vedang",
+        "author_email": "vedangchannel1@gmail.com",
+        "difficulty": "medium",
+        "category": "system-administration",
+        "tags": [
+          "system",
+          "version-control",
+          "web"
+        ],
+        "expert_time_estimate_min": 180.0,
+        "junior_time_estimate_min": 360.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G",
+        "docker_image": "alexgshaw/git-multibranch:20251031"
+      },
+      "task_toml_sha256": "6b4ebf49a9ece91b7c8161917a9ac6ec91d00aea9d01dc7695b7a4a5fb3eed5b"
+    },
+    {
+      "name": "make-mips-interpreter",
+      "priority_keywords": [
+        "make"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Nicholas Carlini",
+        "author_email": "nicholas@carlini.com",
+        "difficulty": "hard",
+        "category": "software-engineering",
+        "tags": [
+          "software-engineering"
+        ],
+        "expert_time_estimate_min": 480.0,
+        "junior_time_estimate_min": 3600.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/make-mips-interpreter:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "4b3356a0e251ea92beb95710f5a972a3c1c1abc46d86eb7956d88b11076f9d33"
+    },
+    {
+      "name": "model-extraction-relu-logits",
+      "priority_keywords": [
+        "git"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Nicholas Carlini",
+        "author_email": "nicholas@carlini.com",
+        "difficulty": "hard",
+        "category": "mathematics",
+        "tags": [
+          "security"
+        ],
+        "expert_time_estimate_min": 480.0,
+        "junior_time_estimate_min": 2400.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/model-extraction-relu-logits:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "4d5c33f4172062d820a5444e9b104d9118ab6a7f12652c7b30e55e79a17e8596"
+    },
+    {
+      "name": "modernize-scientific-stack",
+      "priority_keywords": [
+        "python"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Jianbo Wu",
+        "author_email": "wujianbo99999@gmail.com",
+        "difficulty": "medium",
+        "category": "scientific-computing",
+        "tags": [
+          "python-migration",
+          "scientific-computing",
+          "legacy-modernization",
+          "climate-science",
+          "data-processing"
+        ],
+        "estimated_duration_sec": 300.0,
+        "expert_time_estimate_min": 120.0,
+        "junior_time_estimate_min": 240.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G",
+        "docker_image": "alexgshaw/modernize-scientific-stack:20251031"
+      },
+      "task_toml_sha256": "73e171f42ee5631d5e45ab48149934b98c9952ade191a0bf786047fd28ac7c52"
+    },
+    {
+      "name": "nginx-request-logging",
+      "priority_keywords": [
+        "nginx"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Junhong Shen",
+        "author_email": "junhongs@andrew.cmu.edu",
+        "difficulty": "medium",
+        "category": "system-administration",
+        "tags": [
+          "web-server"
+        ],
+        "expert_time_estimate_min": 20.0,
+        "junior_time_estimate_min": 120.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/nginx-request-logging:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "f41393eea6490092669c0a6abcb3087b751e933d1182fb04471fc56495aeb377"
+    },
+    {
+      "name": "overfull-hbox",
+      "priority_keywords": [
+        "debug"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Sam Buchanan",
+        "author_email": "sdbuchanan@berkeley.edu",
+        "difficulty": "easy",
+        "category": "debugging",
+        "tags": [
+          "latex",
+          "document-processing",
+          "combinatorial-optimization"
+        ],
+        "expert_time_estimate_min": 60.0,
+        "junior_time_estimate_min": 60.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "cpus": 2,
+        "memory": "4G",
+        "storage": "10G",
+        "docker_image": "alexgshaw/overfull-hbox:20251031"
+      },
+      "task_toml_sha256": "d24390ba221061b27cd05ef37504614cb76a489956640a3a74a3d7e773c5518b"
+    },
+    {
+      "name": "polyglot-rust-c",
+      "priority_keywords": [
+        "rust"
+      ],
+      "preferred_seed": false,
+      "metadata": {
+        "author_name": "Nicholas Carlini",
+        "author_email": "nicholas@carlini.com",
+        "difficulty": "hard",
+        "category": "software-engineering",
+        "tags": [
+          "coding",
+          "no-verified-solution"
+        ],
+        "expert_time_estimate_min": 180.0,
+        "junior_time_estimate_min": 720.0
+      },
+      "environment": {
+        "build_timeout_sec": 600.0,
+        "docker_image": "alexgshaw/polyglot-rust-c:20251031",
+        "cpus": 1,
+        "memory": "2G",
+        "storage": "10G"
+      },
+      "task_toml_sha256": "5f48e6114d1296eee5303a8ab5286b49a48df9e322147a9d939b8e60dd7b1343"
+    }
+  ],
+  "all_tasks": [
+    "adaptive-rejection-sampler",
+    "bn-fit-modify",
+    "break-filter-js-from-html",
+    "build-cython-ext",
+    "build-pmars",
+    "build-pov-ray",
+    "caffe-cifar-10",
+    "cancel-async-tasks",
+    "chess-best-move",
+    "circuit-fibsqrt",
+    "cobol-modernization",
+    "code-from-image",
+    "compile-compcert",
+    "configure-git-webserver",
+    "constraints-scheduling",
+    "count-dataset-tokens",
+    "crack-7z-hash",
+    "custom-memory-heap-crash",
+    "db-wal-recovery",
+    "distribution-search",
+    "dna-assembly",
+    "dna-insert",
+    "extract-elf",
+    "extract-moves-from-video",
+    "feal-differential-cryptanalysis",
+    "feal-linear-cryptanalysis",
+    "filter-js-from-html",
+    "financial-document-processor",
+    "fix-code-vulnerability",
+    "fix-git",
+    "fix-ocaml-gc",
+    "gcode-to-text",
+    "git-leak-recovery",
+    "git-multibranch",
+    "gpt2-codegolf",
+    "headless-terminal",
+    "hf-model-inference",
+    "install-windows-3.11",
+    "kv-store-grpc",
+    "large-scale-text-editing",
+    "largest-eigenval",
+    "llm-inference-batching-scheduler",
+    "log-summary-date-ranges",
+    "mailman",
+    "make-doom-for-mips",
+    "make-mips-interpreter",
+    "mcmc-sampling-stan",
+    "merge-diff-arc-agi-task",
+    "model-extraction-relu-logits",
+    "modernize-scientific-stack",
+    "mteb-leaderboard",
+    "mteb-retrieve",
+    "multi-source-data-merger",
+    "nginx-request-logging",
+    "openssl-selfsigned-cert",
+    "overfull-hbox",
+    "password-recovery",
+    "path-tracing",
+    "path-tracing-reverse",
+    "polyglot-c-py",
+    "polyglot-rust-c",
+    "portfolio-optimization",
+    "protein-assembly",
+    "prove-plus-comm",
+    "pypi-server",
+    "pytorch-model-cli",
+    "pytorch-model-recovery",
+    "qemu-alpine-ssh",
+    "qemu-startup",
+    "query-optimize",
+    "raman-fitting",
+    "regex-chess",
+    "regex-log",
+    "reshard-c4-data",
+    "rstan-to-pystan",
+    "sam-cell-seg",
+    "sanitize-git-repo",
+    "schemelike-metacircular-eval",
+    "sparql-university",
+    "sqlite-db-truncate",
+    "sqlite-with-gcov",
+    "torch-pipeline-parallelism",
+    "torch-tensor-parallelism",
+    "train-fasttext",
+    "tune-mjcf",
+    "video-processing",
+    "vulnerable-secret",
+    "winning-avg-corewars",
+    "write-compressor"
+  ]
+}

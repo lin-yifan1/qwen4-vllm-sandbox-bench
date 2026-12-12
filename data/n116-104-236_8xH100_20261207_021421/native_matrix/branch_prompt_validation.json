@@ -1,0 +1,28 @@
+{
+  "native03b_rollout_k4": {
+    "expected_k": 4,
+    "distinct_initial_requests": 8,
+    "branches_per_initial_request": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "identical_sibling_prompts_verified": true
+  },
+  "native03c_rollout_k8": {
+    "expected_k": 8,
+    "distinct_initial_requests": 4,
+    "branches_per_initial_request": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "identical_sibling_prompts_verified": true
+  }
+}

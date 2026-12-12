@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-12-07T09:53:29.956760+00:00",
+  "mode": "native processes; no Docker",
+  "python": "3.12.13",
+  "vllm": "0.35.0rc1.dev391+g643dfc8a6",
+  "vllm_commit": "643dfc8a61e2060e9ea1d5d1fb9a7cd5af959fbd",
+  "wheel_sha256": "a6f39ccb66e830fdd252e09c8ae6464d83f23e090cceaae9bc9b8a5f6a346e38",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.25.1",
+  "venv": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/vllm",
+  "dependencies_source": "https://bytedpypi.byted.org/simple",
+  "cuda_matmul_check": "passed GPU0; torch CUDA 13.0; 8 GPUs visible",
+  "package_dependency_check": "uv pip check passed",
+  "vllm_binary_import": "passed _C_stable_libtorch",
+  "qwen4_config": "passed vLLM get_config adapter -> Qwen4ExpConfig",
+  "qwen4_tokenizer": "passed Qwen4Tokenizer",
+  "engine_config_preflight": {
+    "status": "passed",
+    "kv_cache_dtype": "nvfp4",
+    "max_model_len": 131072,
+    "mtp_tokens": 3,
+    "host_embedding_offload": true
+  },
+  "runtime_validation": {
+    "nvfp4": "passed without fallback",
+    "mtp_tokens": 3,
+    "successful_model_requests": 132,
+    "native_concurrency": [
+      2,
+      16,
+      32
+    ],
+    "shutdown": "all benchmark services stopped; all 8 GPUs back to 5 MiB idle",
+    "verified_at_utc": "2026-12-07T10:10:12.006668+00:00"
+  }
+}

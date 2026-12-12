@@ -1,0 +1,38 @@
+{
+  "status": "synthetic_collector_integration_test_not_qwen_or_benchmark",
+  "command": [
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/envs/harbor/bin/python",
+    "collectors/recorder.py",
+    "--exp-id",
+    "collector_synthetic_stream_preflight",
+    "--out-dir",
+    "/home/tiger/lyf/qwen4-vllm-sandbox-bench/data/n116-104-236_8xH100_20261207_021421/collector_synthetic_stream_preflight",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18800",
+    "--backends",
+    "http://127.0.0.1:18999",
+    "--save-replay-corpus"
+  ],
+  "recorder_exit_code": 0,
+  "streaming_and_nonstreaming_requests_passed": true,
+  "requests": [
+    {
+      "stream": true,
+      "http_status": 200,
+      "ttft_ms": 0.998,
+      "chunks": 20,
+      "max_chunk_gap_ms": 10.54447,
+      "median_chunk_gap_ms": 10.213595
+    },
+    {
+      "stream": false,
+      "http_status": 200,
+      "ttft_ms": 0.574,
+      "chunks": 20,
+      "max_chunk_gap_ms": 12.724436,
+      "median_chunk_gap_ms": 10.129259
+    }
+  ]
+}

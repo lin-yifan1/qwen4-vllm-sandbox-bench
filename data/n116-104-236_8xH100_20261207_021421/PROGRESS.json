@@ -1,0 +1,135 @@
+{
+  "run_id": "n116-104-236_8xH100_20261207_021421",
+  "created_at_utc": "2026-12-07T02:14:21.311023+00:00",
+  "updated_at_utc": "2026-12-07T12:26:01.433525+00:00",
+  "branch": "zjc/test",
+  "status": "native_process_matrix_complete; original_container_matrix_not_run",
+  "milestones": {
+    "1": {
+      "host_reconnaissance": "complete",
+      "git_heartbeat": "waived_by_user_for_local_experiments"
+    },
+    "2": {
+      "status": "native_assets_ready; original_oracle_not_run",
+      "harbor_environment": "installed",
+      "dataset": "terminal-bench@2.0 downloaded: 89 tasks",
+      "task_candidates": 20,
+      "oracle_verified_tasks": 0,
+      "model_complete_shards": 33,
+      "model_expected_shards": 33,
+      "vllm": "native installation and EngineConfig preflight passed"
+    },
+    "3": {
+      "status": "original_harbor_gate_not_run; native_smoke_passed_separately"
+    },
+    "4": {
+      "status": "original_matrix_not_run: sandbox workload unavailable under native_only instruction"
+    }
+  },
+  "experiments": {
+    "exp01a_live_sandbox_c16": {
+      "status": "not_started"
+    },
+    "exp01b_live_sandbox_c32": {
+      "status": "not_started"
+    },
+    "exp01c_mock_replay_c16": {
+      "status": "not_started"
+    },
+    "exp01d_mock_replay_c32": {
+      "status": "not_started"
+    },
+    "exp02a_numa_colocated": {
+      "status": "not_started"
+    },
+    "exp02b_numa_split_isolated": {
+      "status": "not_started"
+    },
+    "exp03a_rollout_k1": {
+      "status": "not_started"
+    },
+    "exp03b_rollout_k4": {
+      "status": "not_started"
+    },
+    "exp03c_rollout_k8": {
+      "status": "not_started"
+    },
+    "exp04a_scale_dp2_c32": {
+      "status": "not_started"
+    },
+    "exp04b_scale_dp4_c64": {
+      "status": "not_started"
+    },
+    "exp04c_scale_dp8_c128": {
+      "status": "not_started"
+    }
+  },
+  "blockers": [],
+  "kv_cache_dtype": "nvfp4",
+  "locked_tasks": false,
+  "resume_requirements": [],
+  "deployment_preference": "Install dependencies and serve Qwen4 in the current environment; do not start Docker; any native-process tests are documented separately from the original container matrix.",
+  "asset_root": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench",
+  "github_account": "ZhuJc-done",
+  "push_policy": "disabled_by_user_until_further_notice",
+  "local_validations": {
+    "cuda_gpus_passed": 8,
+    "collector_original_sample_interval_ms": 336.428929,
+    "collector_parallel_sample_interval_ms": 100.389238,
+    "collector_streaming_and_nonstreaming_synthetic_requests": "passed; not Qwen inference",
+    "gzip_integrity": "passed"
+  },
+  "execution_mode": "native_processes_only_per_user",
+  "model_download": {
+    "channel": "internal_hf_proxy",
+    "endpoint": "http://huggingface-proxy-sg.byted.org",
+    "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+    "verification": "SHA256 checksums from official HF manifest",
+    "status": "complete: all 33 shards independently SHA256 verified"
+  },
+  "native_smoke": {
+    "status": "passed",
+    "kv_cache_dtype_attempt": "nvfp4",
+    "health_http_status": 200,
+    "metrics_http_status": 200,
+    "native_tool_roundtrips": 2,
+    "llm_requests": 4,
+    "gzip_telemetry_validation": "passed"
+  },
+  "native_load_c16": {
+    "status": "passed",
+    "sessions": 16,
+    "llm_requests": 32,
+    "verified_peak_concurrent_requests": 16
+  },
+  "native_load_c32": {
+    "status": "passed",
+    "sessions": 32,
+    "llm_requests": 64,
+    "verified_peak_concurrent_requests": 32
+  },
+  "native_replay_c16": {
+    "status": "passed",
+    "sessions": 16,
+    "llm_requests": 32,
+    "failed_requests": 0
+  },
+  "native_total_successful_llm_requests": 132,
+  "native_matrix": {
+    "status": "complete_with_preserved_first_attempt_failures",
+    "passed_combinations": 12,
+    "reference_tasks_passed": 20,
+    "selected_episodes_including_replay": 556,
+    "selected_successful_requests": 1668,
+    "selected_native_commands": 992,
+    "tool_protocol_versions": {
+      "groups_1_2": "native_matrix",
+      "groups_3_4": "native_matrix_stable_tools"
+    },
+    "final_validation": "native_final_validation.json",
+    "all_preserved_gzip_shards_verified": 149,
+    "services_stopped": true,
+    "push_performed": false
+  },
+  "original_matrix_limitation": "Original Harbor/container matrix remains not run by user choice; native adaptation completed separately."
+}

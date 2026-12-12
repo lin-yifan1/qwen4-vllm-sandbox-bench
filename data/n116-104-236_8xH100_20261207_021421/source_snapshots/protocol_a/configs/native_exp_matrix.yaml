@@ -1,0 +1,15 @@
+# User-authorized native-process adaptation. Engine invariants come from exp_matrix.yaml.
+# These are controlled synthetic build/test workloads, not Terminal-Bench tasks.
+experiments:
+  - {exp_id: native01a_live_c16, dp: 1, concurrency: 16, episodes: 20, numa: os_default}
+  - {exp_id: native01b_live_c32, dp: 1, concurrency: 32, episodes: 40, numa: os_default}
+  - {exp_id: native01c_replay_c16, dp: 1, concurrency: 16, episodes: 20, numa: os_default, replay: native01a_live_c16}
+  - {exp_id: native01d_replay_c32, dp: 1, concurrency: 32, episodes: 40, numa: os_default, replay: native01b_live_c32}
+  - {exp_id: native02a_numa_colocated, dp: 1, concurrency: 32, episodes: 40, numa: colocate_same_socket, task_numa_node: 0}
+  - {exp_id: native02b_numa_split, dp: 1, concurrency: 32, episodes: 40, numa: split_vllm_node0_sandboxes_node1, task_numa_node: 1}
+  - {exp_id: native03a_rollout_k1, dp: 2, concurrency: 32, episodes: 32, attempts: 1, numa: os_default}
+  - {exp_id: native03b_rollout_k4, dp: 2, concurrency: 32, episodes: 32, attempts: 4, numa: os_default}
+  - {exp_id: native03c_rollout_k8, dp: 2, concurrency: 32, episodes: 32, attempts: 8, numa: os_default}
+  - {exp_id: native04a_dp2_c32, dp: 2, concurrency: 32, episodes: 40, numa: numa_local_per_gpu_vllm}
+  - {exp_id: native04b_dp4_c64, dp: 4, concurrency: 64, episodes: 80, numa: numa_local_per_gpu_vllm}
+  - {exp_id: native04c_dp8_c128, dp: 8, concurrency: 128, episodes: 140, numa: numa_local_per_gpu_vllm}

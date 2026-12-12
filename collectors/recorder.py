@@ -34,6 +34,7 @@ import sys
 import time
 import uuid
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -189,6 +190,11 @@ class HostTelemetryCollector:
             except Exception as exc:
                 print(f"[recorder] NVML init warning: {exc}", file=sys.stderr)
                 self.nvml_handles = []
+        self._gpu_pool = (
+            ThreadPoolExecutor(max_workers=len(self.nvml_handles), thread_name_prefix="nvml")
+            if self.nvml_handles
+            else None
+        )
 
     def refresh_excluded_containers(self) -> None:
         """Identify engine containers (e.g., vLLM) so sandbox_cgroups only sums task sandboxes."""
@@ -211,40 +217,44 @@ class HostTelemetryCollector:
             pass
 
     def sample_gpus(self) -> List[Dict[str, Any]]:
-        gpus: List[Dict[str, Any]] = []
-        for idx, handle in self.nvml_handles:
+        if self._gpu_pool is None:
+            return []
+        # PCIe throughput reads can block for tens of milliseconds per device.
+        # Read devices concurrently so eight GPUs still fit in a 100 ms tick.
+        samples = self._gpu_pool.map(self._sample_gpu, self.nvml_handles)
+        return [sample for sample in samples if sample is not None]
+
+    def _sample_gpu(self, device: Tuple[int, Any]) -> Optional[Dict[str, Any]]:
+        idx, handle = device
+        try:
+            util = pynvml.nvmlDeviceGetUtilizationRates(handle)
+            mem = pynvml.nvmlDeviceGetMemoryInfo(handle)
             try:
-                util = pynvml.nvmlDeviceGetUtilizationRates(handle)
-                mem = pynvml.nvmlDeviceGetMemoryInfo(handle)
-                try:
-                    tx_kb = pynvml.nvmlDeviceGetPcieThroughput(handle, pynvml.NVML_PCIE_UTIL_TX_BYTES)
-                    rx_kb = pynvml.nvmlDeviceGetPcieThroughput(handle, pynvml.NVML_PCIE_UTIL_RX_BYTES)
-                except Exception:
-                    tx_kb, rx_kb = None, None
-                try:
-                    power_w = round(pynvml.nvmlDeviceGetPowerUsage(handle) / 1000.0, 2)
-                except Exception:
-                    power_w = None
-                try:
-                    sm_clock = pynvml.nvmlDeviceGetClockInfo(handle, pynvml.NVML_CLOCK_SM)
-                except Exception:
-                    sm_clock = None
-                gpus.append(
-                    {
-                        "gpu_idx": idx,
-                        "util_gpu_pct": int(util.gpu),
-                        "util_mem_pct": int(util.memory),
-                        "fb_used_mib": int(mem.used // (1024 * 1024)),
-                        "fb_free_mib": int(mem.free // (1024 * 1024)),
-                        "pcie_tx_kb_s": tx_kb,
-                        "pcie_rx_kb_s": rx_kb,
-                        "power_w": power_w,
-                        "sm_clock_mhz": sm_clock,
-                    }
-                )
+                tx_kb = pynvml.nvmlDeviceGetPcieThroughput(handle, pynvml.NVML_PCIE_UTIL_TX_BYTES)
+                rx_kb = pynvml.nvmlDeviceGetPcieThroughput(handle, pynvml.NVML_PCIE_UTIL_RX_BYTES)
             except Exception:
-                continue
-        return gpus
+                tx_kb, rx_kb = None, None
+            try:
+                power_w = round(pynvml.nvmlDeviceGetPowerUsage(handle) / 1000.0, 2)
+            except Exception:
+                power_w = None
+            try:
+                sm_clock = pynvml.nvmlDeviceGetClockInfo(handle, pynvml.NVML_CLOCK_SM)
+            except Exception:
+                sm_clock = None
+            return {
+                "gpu_idx": idx,
+                "util_gpu_pct": int(util.gpu),
+                "util_mem_pct": int(util.memory),
+                "fb_used_mib": int(mem.used // (1024 * 1024)),
+                "fb_free_mib": int(mem.free // (1024 * 1024)),
+                "pcie_tx_kb_s": tx_kb,
+                "pcie_rx_kb_s": rx_kb,
+                "power_w": power_w,
+                "sm_clock_mhz": sm_clock,
+            }
+        except Exception:
+            return None
 
     def sample_host_proc(self) -> Tuple[Dict[str, Any], Dict[str, int], Dict[str, int], Dict[str, Any], Dict[str, Any]]:
         cpu_info: Dict[str, Any] = {}
@@ -348,7 +358,7 @@ class HostTelemetryCollector:
 
         return cpu_info, mem_info, vm_info, numa_info, disk_info
 
-    def sample_sandbox_cgroups(self) -> Dict[str, int]:
+    def sample_sandbox_cgroups(self, disabled: bool = False) -> Dict[str, int]:
         agg = {
             "active_sandbox_count": 0,
             "total_cpu_usage_usec": 0,
@@ -359,7 +369,7 @@ class HostTelemetryCollector:
             "total_io_rbytes": 0,
             "total_io_wbytes": 0,
         }
-        if sys.platform != "linux":
+        if disabled or sys.platform != "linux":
             return agg
 
         # Support both systemd cgroup v2 (`docker-<id>.scope`) and cgroupfs v2 (`/sys/fs/cgroup/docker/<id>`)
@@ -428,6 +438,8 @@ class HostTelemetryCollector:
         return agg
 
     def shutdown(self) -> None:
+        if self._gpu_pool is not None:
+            self._gpu_pool.shutdown(wait=True)
         if HAS_NVML and self.nvml_handles:
             try:
                 pynvml.nvmlShutdown()
@@ -624,11 +636,13 @@ class RecorderApp:
         connector = TCPConnector(limit=0, ttl_dns_cache=300)
         timeout = ClientTimeout(total=1800, connect=30, sock_read=1800)
         self.http_client = ClientSession(connector=connector, timeout=timeout)
-        self.host_collector.refresh_excluded_containers()
+        if not self.args.disable_container_telemetry:
+            self.host_collector.refresh_excluded_containers()
 
         self.bg_tasks.append(asyncio.create_task(self._sys_metrics_loop()))
         self.bg_tasks.append(asyncio.create_task(self._vllm_prom_loop()))
-        self.bg_tasks.append(asyncio.create_task(self._docker_events_loop()))
+        if not self.args.disable_container_telemetry:
+            self.bg_tasks.append(asyncio.create_task(self._docker_events_loop()))
         self.bg_tasks.append(asyncio.create_task(self._periodic_flush_loop()))
 
     async def on_cleanup(self, app: web.Application) -> None:
@@ -925,13 +939,15 @@ class RecorderApp:
             t0 = time.monotonic()
             mono_ns = time.monotonic_ns()
             wall_ns = time.time_ns()
-            if tick % 50 == 0:
+            if tick % 50 == 0 and not self.args.disable_container_telemetry:
                 await asyncio.to_thread(self.host_collector.refresh_excluded_containers)
             tick += 1
 
-            gpus = self.host_collector.sample_gpus()
+            # Keep blocking driver calls off the HTTP/SSE event loop so they do
+            # not delay forwarding or timestamping the model's token chunks.
+            gpus = await asyncio.to_thread(self.host_collector.sample_gpus)
             cpu_info, mem_info, vm_info, numa_info, disk_info = self.host_collector.sample_host_proc()
-            cg_info = self.host_collector.sample_sandbox_cgroups()
+            cg_info = self.host_collector.sample_sandbox_cgroups(self.args.disable_container_telemetry)
 
             self.sys_writer.write(
                 {
@@ -1083,6 +1099,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--sys-interval-ms", type=int, default=100, help="System/GPU/cgroup sampling interval in ms")
     p.add_argument("--prom-interval-ms", type=int, default=500, help="vLLM /metrics scrape interval in ms")
     p.add_argument("--max-shard-mib", type=int, default=DEFAULT_MAX_SHARD_MIB, help="Max compressed shard size in MiB")
+    p.add_argument("--disable-container-telemetry", action="store_true",
+                   help="Native runs: skip Docker discovery/events; preserve zero-valued sandbox fields")
     p.add_argument(
         "--save-replay-corpus",
         action="store_true",

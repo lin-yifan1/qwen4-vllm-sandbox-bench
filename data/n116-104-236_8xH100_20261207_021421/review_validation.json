@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "scope": "Saved artifact integrity and consistency only; no workload execution or performance analysis.",
+  "generated_files_excluded_from_inventory": [
+    "data/n116-104-236_8xH100_20261207_021421/review_manifest.json",
+    "data/n116-104-236_8xH100_20261207_021421/review_validation.json"
+  ],
+  "inventory_files": 484,
+  "inventory_bytes": 19020603,
+  "largest_file": "data/n116-104-236_8xH100_20261207_021421/native_matrix_stable_tools/native04c_dp8_c128/vllm_prom_part000.jsonl.gz",
+  "largest_file_bytes": 1332077,
+  "file_limit_bytes": 47185920,
+  "counts": {
+    "json_files": 163,
+    "gzip_files": 181,
+    "jsonl_records": 106750
+  },
+  "stream_record_counts": {
+    "native_events": 6112,
+    "native_process_metrics": 1964,
+    "native_responses": 85916,
+    "replay_corpus": 2841,
+    "requests": 2873,
+    "sandbox_events": 0,
+    "sys_metrics": 5097,
+    "vllm_prom": 1947
+  },
+  "original_non_markdown_run_files_sha256_verified": 440,
+  "historical_matrix_shards_sha256_verified": 149,
+  "source_snapshot_files_sha256_verified": 22,
+  "frozen_protocol_a_and_b_sources_and_tasks_verified": true,
+  "credential_pattern_hits": 0,
+  "credential_scan_scope": "Private-key headers, GitHub/Hugging Face token formats and AWS access-key IDs; not an exhaustive secret detector.",
+  "first_matrix": {
+    "runs": 12,
+    "episodes_including_replay": 556,
+    "passed": 553,
+    "failed": 3,
+    "successful_requests": 1665
+  },
+  "repeat_matrix": {
+    "runs": 6,
+    "episodes_including_replay": 356,
+    "passed": 356,
+    "failed": 0,
+    "successful_requests": 1068
+  },
+  "selected_matrix": {
+    "runs": 12,
+    "episodes_including_replay": 556,
+    "passed": 556,
+    "failed": 0,
+    "successful_requests": 1668,
+    "native_commands": 992
+  },
+  "original_container_matrix": "not_started; this bundle does not satisfy its oracle/container gates",
+  "validated_at_utc": "2026-12-12T05:53:20.032815+00:00"
+}

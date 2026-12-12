@@ -1,0 +1,19 @@
+{
+  "memory_current_bytes": 1546654162944,
+  "memory_max_bytes": 1756641624064,
+  "unallocated_limit_headroom_bytes": 209987461120,
+  "file_cache_excluding_shmem_bytes": 528449933312,
+  "host_meminfo": "MemTotal:       1927606968 kB\nMemFree:        343054060 kB\nMemAvailable:   842066996 kB\nBuffers:         3259988 kB\nCached:         1540941812 kB\nSwapCached:            0 kB\nActive:         1018834412 kB\nInactive:       534221260 kB\nActive(anon):   994121584 kB\nInactive(anon):    70392 kB\nActive(file):   24712828 kB\nInactive(file): 534150868 kB\nUnevictable:      170512 kB\nMlocked:           81672 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              2444 kB\nWriteback:             4 kB\nAnonPages:       9025084 kB\nMapped:         36980412 kB\nShmem:          985389400 kB\nKReclaimable:   10177940 kB\nSlab:           13169292 kB\nSReclaimable:   10177940 kB\nSUnreclaim:      2991352 kB\nKernelStack:       98832 kB\nPageTables:       165784 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    963803484 kB\nCommitted_AS:   1033257424 kB\nVmallocTotal:   13743895347199 kB\nVmallocUsed:     1546624 kB\nVmallocChunk:          0 kB\nPercpu:          2156544 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    162089700 kB\nDirectMap2M:    1760995328 kB\nDirectMap1G:    41943040 kB\n",
+  "rlimit_nofile": [
+    1048576,
+    1048576
+  ],
+  "rlimit_nproc": [
+    -1,
+    -1
+  ],
+  "pid_max": "4194304",
+  "inotify_max_user_instances": "1048576",
+  "pids_max": "max",
+  "plan": "Up to eight PLE copies (~164 GB total) and 128 test allocations of 256 MiB (32 GiB). Two engines load concurrently at most. File cache is reclaimable; no global cache drops or sysctl changes."
+}

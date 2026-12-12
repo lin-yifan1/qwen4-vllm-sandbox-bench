@@ -1,0 +1,195 @@
+# Scientific Invariants & Experiment Matrix (`configs/exp_matrix.yaml`)
+#
+# Philosophy:
+# - Everything under `invariants` MUST remain identical across all experiments in a run.
+# - Host-adaptive operational details (storage paths, mirror URLs, free ports, Docker cgroup
+#   flags) are left to the remote agent's judgment per `AGENTS.md` and logged in `exp_manifest.json`.
+
+invariants:
+  model:
+    hf_repo: "Qwen/Qwen4-35B-A3B-FP8"
+    served_model_name: "Qwen/Qwen4-35B-A3B-FP8"
+    # Note: ~39.7 GB main FP8 weights on GPU + ~20.5 GB Per-Layer N-gram Embedding (PLE) table in Host RAM.
+
+  engine:
+    type: "vllm"
+    preferred_docker_image: "vllm/vllm-openai:qwen4"
+    tensor_parallel_size: 1
+    required_vllm_args:
+      - "--trust-remote-code"
+      - "--enable-prefix-caching"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "qwen4"
+      - "--reasoning-parser"
+      - "qwen4"
+      - "--attention-config.indexer_kv_dtype"
+      - "fp8"
+      - "--disable-flashinfer-autotune"
+    speculative_config_json: '{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+
+    # Lock during Milestone 3 Smoke Test:
+    # Try "nvfp4" first (official Qwen4 recipe). If the host GPU (e.g., Hopper SM90 H20/H100)
+    # rejects `nvfp4` KV cache kernel, fall back to "fp8" once during Smoke Test, then keep
+    # that exact `kv_cache_dtype` strictly fixed for ALL experiments below.
+    kv_cache_dtype_preferred: "nvfp4"
+    kv_cache_dtype_fallback: "fp8"
+
+    # Keep GPU memory utilization and max_model_len fixed across all runs once validated in Smoke Test:
+    gpu_memory_utilization: 0.88
+    max_model_len: 131072
+
+  agent_sampling:
+    temperature: 0.6
+    top_p: 0.95
+    max_tokens_per_turn: 8192
+    per_task_wall_timeout_sec: 900
+
+  telemetry:
+    sys_metrics_interval_ms: 100
+    vllm_prom_interval_ms: 500
+    max_gzip_shard_mib: 45
+    routing_policy_multi_dp: "session_sticky_least_active"
+
+# ==============================================================================
+# Controlled Experiment Matrix (Execute sequentially; commit & push after EACH)
+# ==============================================================================
+experiments:
+
+  # ----------------------------------------------------------------------------
+  # Group 1: Pure Inference vs. Co-located Live Container Sandbox Interference
+  # Goal: Quantify how real container compilation/testing/IO degrades Qwen4's
+  #       Host-RAM 20.5B PLE lookup (Decode ITL) and KV cache management (TTFT).
+  # ----------------------------------------------------------------------------
+  - exp_id: "exp01a_live_sandbox_c16"
+    group: "sandbox_interference"
+    mode: "harbor_live"
+    dp_instances: 1
+    n_concurrent: 16
+    tasks_source: "locked_tasks_all_20"
+    numa_policy: "os_default"
+    save_replay_corpus: true
+    description: "1x GPU vLLM + 16 concurrent Harbor Docker sandboxes; record replay corpus."
+
+  - exp_id: "exp01b_live_sandbox_c32"
+    group: "sandbox_interference"
+    mode: "harbor_live"
+    dp_instances: 1
+    n_concurrent: 32
+    tasks_source: "locked_tasks_all_20_repeat_2x"  # 40 total episodes to sustain concurrency=32
+    numa_policy: "os_default"
+    save_replay_corpus: true
+    description: "1x GPU vLLM + 32 concurrent Harbor Docker sandboxes; record replay corpus."
+
+  - exp01c_id_note: "Replays exact LLM turns & inter-turn tool sleep durations from exp01a with ZERO containers."
+    exp_id: "exp01c_mock_replay_c16"
+    group: "sandbox_interference"
+    mode: "trace_replay_no_containers"
+    replay_from_exp: "exp01a_live_sandbox_c16"
+    dp_instances: 1
+    n_concurrent: 16
+    numa_policy: "os_default"
+    description: "Replay exp01a LLM calls & tool pause sleeps against fresh vLLM with 0 Docker sandboxes."
+
+  - exp_id: "exp01d_mock_replay_c32"
+    group: "sandbox_interference"
+    mode: "trace_replay_no_containers"
+    replay_from_exp: "exp01b_live_sandbox_c32"
+    dp_instances: 1
+    n_concurrent: 32
+    numa_policy: "os_default"
+    description: "Replay exp01b LLM calls & tool pause sleeps against fresh vLLM with 0 Docker sandboxes."
+
+  # ----------------------------------------------------------------------------
+  # Group 2: NUMA & Host DDR Channel Contention (PLE Host-RAM vs. Sandbox RAM/CPU)
+  # Goal: Isolate whether cross-NUMA / shared memory-controller traffic drives ITL tail spikes.
+  # ----------------------------------------------------------------------------
+  - exp_id: "exp02a_numa_colocated"
+    group: "numa_placement"
+    mode: "harbor_live"
+    dp_instances: 1
+    n_concurrent: 32
+    tasks_source: "locked_tasks_all_20_repeat_2x"
+    numa_policy: "colocate_same_socket"
+    description: "Pin BOTH vLLM (GPU0 + 20.5B Host PLE RAM) AND all Harbor containers to NUMA Node 0."
+
+  - exp_id: "exp02b_numa_split_isolated"
+    group: "numa_placement"
+    mode: "harbor_live"
+    dp_instances: 1
+    n_concurrent: 32
+    tasks_source: "locked_tasks_all_20_repeat_2x"
+    numa_policy: "split_vllm_node0_sandboxes_node1"
+    description: "Pin vLLM + Host PLE RAM to GPU0's local NUMA Node 0; pin all Harbor containers to NUMA Node 1."
+
+  # ----------------------------------------------------------------------------
+  # Group 3: Parallel Rollout / Branching Asymmetry (Best-of-K Container + KV Fork)
+  # Goal: Measure simultaneous K-way trajectory branching pressure on container
+  #       creation/OverlayFS vs. vLLM shared-prefix KV cache & GDN state slots.
+  # ----------------------------------------------------------------------------
+  - exp_id: "exp03a_rollout_k1"
+    group: "branch_asymmetry"
+    mode: "harbor_live"
+    dp_instances: 2
+    k_attempts_per_task: 1
+    n_concurrent: 32
+    tasks_source: "locked_tasks_first_16_x_k"  # 16 tasks * K=1 = 16 episodes (or 32 episodes matched)
+    total_episodes_target: 32
+    numa_policy: "os_default"
+    description: "DP=2 vLLM, K=1 attempt per task (32 independent episodes, concurrency=32)."
+
+  - exp_id: "exp03b_rollout_k4"
+    group: "branch_asymmetry"
+    mode: "harbor_live"
+    dp_instances: 2
+    k_attempts_per_task: 4
+    n_concurrent: 32
+    tasks_source: "locked_tasks_first_8_x_k4"  # 8 tasks * K=4 = 32 simultaneous sibling branches
+    total_episodes_target: 32
+    numa_policy: "os_default"
+    description: "DP=2 vLLM, K=4 parallel attempts per task (32 episodes, high prefix sharing + container burst)."
+
+  - exp_id: "exp03c_rollout_k8"
+    group: "branch_asymmetry"
+    mode: "harbor_live"
+    dp_instances: 2
+    k_attempts_per_task: 8
+    n_concurrent: 32
+    tasks_source: "locked_tasks_first_4_x_k8"  # 4 tasks * K=8 = 32 simultaneous sibling branches
+    total_episodes_target: 32
+    numa_policy: "os_default"
+    description: "DP=2 vLLM, K=8 parallel attempts per task (32 episodes, extreme 8-way fork contention)."
+
+  # ----------------------------------------------------------------------------
+  # Group 4: GPU Data-Parallel Scaling vs. Single-Host OS/Sandbox Wall (DP=1..8)
+  # Goal: Scale GPU serving capacity (1 -> 2 -> 4 -> 8 GPUs) on one 8-GPU host to
+  #       locate the exact inflection point where Host CPU/RAM/Disk chokes GPUs.
+  # ----------------------------------------------------------------------------
+  - exp_id: "exp04a_scale_dp2_c32"
+    group: "dp_scaling"
+    mode: "harbor_live"
+    dp_instances: 2
+    n_concurrent: 32
+    tasks_source: "locked_tasks_all_20_repeat_2x"
+    numa_policy: "numa_local_per_gpu_vllm"
+    description: "DP=2 GPUs, 32 concurrent Harbor sandboxes (16 sandboxes/GPU)."
+
+  - exp_id: "exp04b_scale_dp4_c64"
+    group: "dp_scaling"
+    mode: "harbor_live"
+    dp_instances: 4
+    n_concurrent: 64
+    tasks_source: "locked_tasks_all_20_repeat_4x"
+    numa_policy: "numa_local_per_gpu_vllm"
+    description: "DP=4 GPUs, 64 concurrent Harbor sandboxes (16 sandboxes/GPU)."
+
+  - exp_id: "exp04c_scale_dp8_c128"
+    group: "dp_scaling"
+    mode: "harbor_live"
+    dp_instances: 8
+    n_concurrent: 128
+    # Note: If host RAM or ulimit/pids cannot hold 128 containers, AGENTS.md instructs the
+    # agent to step down to max safe concurrency (e.g., 96 or 80) and record in exp_manifest.json.
+    tasks_source: "locked_tasks_all_20_repeat_7x"
+    numa_policy: "numa_local_per_gpu_vllm"
+    description: "DP=8 GPUs, 128 concurrent Harbor sandboxes (16 sandboxes/GPU) — full node stress test."

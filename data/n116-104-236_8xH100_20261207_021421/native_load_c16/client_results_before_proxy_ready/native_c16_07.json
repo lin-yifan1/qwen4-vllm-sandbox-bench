@@ -1,0 +1,7 @@
+{
+  "session_id": "native_c16_07",
+  "scope": "native smoke, not Terminal-Bench",
+  "command": "python3 -c 'print(6 * 7)'",
+  "status": "failed",
+  "error": "ClientConnectorError: Cannot connect to host 127.0.0.1:18800 ssl:default [Connect call failed ('127.0.0.1', 18800)]"
+}

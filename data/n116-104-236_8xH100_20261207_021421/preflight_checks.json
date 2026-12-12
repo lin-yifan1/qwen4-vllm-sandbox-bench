@@ -1,0 +1,125 @@
+{
+  "privileged_mount_namespace": {
+    "command": [
+      "sudo",
+      "-n",
+      "unshare",
+      "--mount",
+      "true"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "unshare: unshare failed: Operation not permitted\n"
+  },
+  "unprivileged_user_namespace": {
+    "command": [
+      "unshare",
+      "--user",
+      "--map-root-user",
+      "true"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "cgroup_mount": "/sys/fs/cgroup cgroup2 ro,nosuid,nodev,noexec,relatime\n",
+  "capability_bounding_set": {
+    "CAP_NET_ADMIN": false,
+    "CAP_SYS_ADMIN": false,
+    "CAP_MKNOD": true
+  },
+  "resource_limits": {
+    "/sys/fs/cgroup/cpuset.cpus.effective": "0-207",
+    "/sys/fs/cgroup/cpuset.mems.effective": "0-1",
+    "/sys/fs/cgroup/kubepods/pod0abdc8e1-b996-4164-81ea-72a0103598c3/10162913bbd03393aaf6ecdb63e9ccd16a1204e9ab716ba3f0b79b5085c5738d/memory.max": "1756641624064",
+    "/sys/fs/cgroup/kubepods/pod0abdc8e1-b996-4164-81ea-72a0103598c3/10162913bbd03393aaf6ecdb63e9ccd16a1204e9ab716ba3f0b79b5085c5738d/memory.current": "1436454625280",
+    "/sys/fs/cgroup/kubepods/pod0abdc8e1-b996-4164-81ea-72a0103598c3/10162913bbd03393aaf6ecdb63e9ccd16a1204e9ab716ba3f0b79b5085c5738d/cpu.max": "18000000 100000",
+    "/sys/fs/cgroup/kubepods/pod0abdc8e1-b996-4164-81ea-72a0103598c3/10162913bbd03393aaf6ecdb63e9ccd16a1204e9ab716ba3f0b79b5085c5738d/pids.max": "max",
+    "/sys/fs/cgroup/kubepods/pod0abdc8e1-b996-4164-81ea-72a0103598c3/10162913bbd03393aaf6ecdb63e9ccd16a1204e9ab716ba3f0b79b5085c5738d/pids.current": "445",
+    "/sys/fs/cgroup/kubepods/pod0abdc8e1-b996-4164-81ea-72a0103598c3/10162913bbd03393aaf6ecdb63e9ccd16a1204e9ab716ba3f0b79b5085c5738d/cpuset.cpus.effective": "0-207",
+    "/sys/fs/cgroup/kubepods/pod0abdc8e1-b996-4164-81ea-72a0103598c3/10162913bbd03393aaf6ecdb63e9ccd16a1204e9ab716ba3f0b79b5085c5738d/cpuset.mems.effective": "0-1"
+  },
+  "git_https_dry_run": {
+    "exit_code": 128,
+    "stderr": "fatal: could not read Username for 'https://github.com': terminal prompts disabled"
+  },
+  "git_ssh_port_22": {
+    "exit_code": 255,
+    "stderr": "ssh: connect to host github.com port 22: Connection timed out"
+  },
+  "ssh_agent": {
+    "available": false,
+    "stderr": "Error connecting to agent: No such file or directory"
+  },
+  "codex_github_plugin_discovery": {
+    "available": false,
+    "error": "Connector session returned HTTP 401 token_expired; no usable GitHub tool was discovered."
+  },
+  "metadata_reachability": {
+    "checked_at_utc": "2026-12-07T02:15:18.028924+00:00",
+    "huggingface": {
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "status": 200,
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c"
+    },
+    "hf_mirror": {
+      "status": 200
+    },
+    "modelscope": {
+      "status": 200
+    },
+    "docker_hub": {
+      "image": "vllm/vllm-openai:qwen4",
+      "status": 200,
+      "linux_amd64_digest": "sha256:5db74326d369be645e368454e81e0fd46e5bc0b383996254838bd776ebcd88ae"
+    }
+  },
+  "git_ssh_port_443": {
+    "exit_code": 255,
+    "stderr": "ssh: connect to host ssh.github.com port 443: Connection timed out"
+  },
+  "followup": {
+    "checked_at_utc": "2026-12-07T02:24:37.842264+00:00",
+    "repository_commit_email": "zhujc_done@163.com",
+    "system_python": {
+      "path": "/usr/bin/python3",
+      "torch": "2.9.1",
+      "transformers": "4.46.2",
+      "vllm": null,
+      "harbor": null
+    },
+    "existing_venv": {
+      "path": "/opt/tiger/venv/bin/python",
+      "torch": "2.11.0",
+      "vllm": null,
+      "harbor": null
+    },
+    "github_cli": {
+      "path": "/home/tiger/.local/bin/gh",
+      "version": "2.106.1",
+      "download_sha256_verified": true,
+      "authentication": "authenticated_as_ZhuJc-done"
+    },
+    "storage_correction": {
+      "previous_candidate": "/opt/tmp",
+      "previous_candidate_is_read_only": true,
+      "writable_nvme_asset_root": "/opt/tiger/data/log/qwen4-vllm-sandbox-bench"
+    },
+    "native_numa_probe": {
+      "command": "numactl --cpunodebind=0 --membind=0 true",
+      "exit_code": 0
+    }
+  },
+  "github_authorization": {
+    "checked_at_utc": "2026-12-07T02:33:44.036202+00:00",
+    "login": "ZhuJc-done",
+    "repository": "lin-yifan1/qwen4-vllm-sandbox-bench",
+    "permissions": {
+      "admin": false,
+      "maintain": false,
+      "pull": true,
+      "push": false,
+      "triage": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-12-07T09:36:23.645273+00:00",
+  "model_revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+  "expected_safetensors_shards": 33,
+  "expected_safetensors_bytes": 60165780266,
+  "complete_shards": [],
+  "modelscope_weight_hashes_match_hf": true,
+  "probes": [
+    {
+      "host": "huggingface.co",
+      "status": 206,
+      "bytes": 8388608,
+      "seconds": 90.99,
+      "mib_s": 0.09
+    },
+    {
+      "host": "hf-mirror.com",
+      "status": 206,
+      "bytes": 8388608,
+      "seconds": 91.91,
+      "mib_s": 0.09
+    }
+  ],
+  "modelscope_probe": {
+    "bytes": 2587351,
+    "seconds": 30.866621,
+    "bytes_per_second": 83823,
+    "timed_out": true
+  },
+  "vllm_wheel_probe": {
+    "bytes": 2676270,
+    "seconds": 30.001294,
+    "bytes_per_second": 89205,
+    "timed_out": true
+  },
+  "direct_without_proxy": "Hugging Face, ModelScope, vLLM wheel host, and resolved model CDN probes timed out",
+  "hf_xet_attempt": "stalled without complete weight files; interrupted",
+  "hf_http_retry": "bounded 90-second attempt plus 10-second termination grace; interrupted without complete weight files",
+  "vllm_install_attempt": "stalled during wheel retrieval; interrupted",
+  "running_downloads_intended": false
+}

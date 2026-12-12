@@ -1,0 +1,30 @@
+{
+  "status": "failed_before_task_execution",
+  "start_stage": "Milestone 2 oracle environment probe",
+  "task": "compile-compcert",
+  "agent": "oracle",
+  "argv": [
+    "harbor",
+    "run",
+    "--agent",
+    "oracle",
+    "--path",
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/datasets/terminal-bench/compile-compcert",
+    "--n-concurrent",
+    "1",
+    "--job-name",
+    "oracle-environment-probe",
+    "--jobs-dir",
+    "/opt/tiger/data/log/qwen4-vllm-sandbox-bench/scratch/harbor-jobs",
+    "--max-retries",
+    "0"
+  ],
+  "exit_status": 1,
+  "episodes_started": 0,
+  "reason": "Docker daemon is not running",
+  "targeted_fix_attempt": {
+    "tool": "rootlesskit 1.1.0 + Docker static binaries 29.10.1",
+    "result": "newuidmap write to uid_map failed: Operation not permitted"
+  },
+  "scientific_smoke_gate_passed": false
+}
